@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violin Guide</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="../imagens/sheet.png">
+</head>
+
+<body>
+    <div class="hide" id="changeConfig">
+        <div class="hero">
+            <h2>Configurações</h2>
+            <button type="button" onclick="closeConfig()"><img class="icon" src="imagens/close.png" alt="x"></button>
+        </div>
+    </div>
+
+    <div class="hide" id="addEtapa">
+        <div class="hero">
+            <h2>Adicionar Etapa</h2> <button onclick="closeAddEtapa()"><img class="icon" src="../imagens/close.png"
+                    alt="x"></button>
+        </div>
+        <div class="form"></div>
+    </div>
+
+    <header>
+        <h1 id="titulo">Estudos</h1>
+        <button onclick="backEstudo()"><img class="icon" src="../imagens/back.png" alt="< voltar"></button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <h2 id="estudo"></h2>
+                <p id="contEstudo"></p>
+                <!--Depois do conteúdo ter a marcação de qual etapa do estudo esta. EX: 1/4-->
+            </div>
+            <button onclick="openAddEtapa()"><img class="icon" src="../imagens/add.png" alt="+"></button>
+        </section>
+        <section>
+            <div>
+                <h2 class="timer"></h2>
+                <p class="prog"></p>
+            </div>
+        </section>
+        <button type="button" id="config" onclick="openConfig()"><img class="icon" src="../imagens/config.png"
+                alt="configurações."></button>
+    </main>
+
+    <div id="overlay"></div>
+    
+    <script src="../script.js"></script>
+    <script src="./etude.js"></script>
+</body>
+
+</html>

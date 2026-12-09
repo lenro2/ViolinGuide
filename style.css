@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --opacidade: 0.6;
+    --borda: #683700;
+    --bgCaixa: #ffa1ef;
+    --bgGeral: #ffe7fb;
+    --fonSizeTitulo: 20px;
+    --fontSizeBotoes: large;
+}
+
+.show {
+    display: block;
+}
+
+.hide {
+    display: none;
+}
+
+#addEtapa {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px;
+    max-width: 90%;
+    min-width: 400px;
+    max-height: 90%;
+    min-height: 600px;
+    background: var(--bgCaixa);
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+    z-index: 10;
+}
+
+#addEtude {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px;
+    max-width: 90%;
+    min-width: 400px;
+    max-height: 90%;
+    min-height: 600px;
+    background: var(--bgCaixa);
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+    z-index: 10;
+}
+
+#changeConfig {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px;
+    max-width: 90%;
+    min-width: 400px;
+    max-height: 90%;
+    min-height: 600px;
+    background: var(--bgCaixa);
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+    z-index: 10;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--bgGeral);
+    padding: 10px;
+    margin-top: 15px;
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+}
+
+.form input {
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--borda);
+}
+
+.form input:focus {
+    outline: none;
+}
+
+.campo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 5px;
+}
+
+.campo input {
+    flex: 1;
+}
+
+form button {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    background: var(--bgCaixa);
+    padding: 10px;
+    font-size: var(--fontSizeBotoes);
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9;
+}
+
+/* ---- */
+
+
+body {
+    background: var(--bgGeral);
+}
+
+/* ---- */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 2px solid var(--borda);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    background: var(--bgCaixa);
+}
+
+/* ---- */
+
+main {
+    padding: 15px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--titulos);
+    background: var(--bgGeral);
+    padding: 10px;
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+}
+
+#sectEstudos {
+    display: flex;
+    gap: 30px;
+}
+
+.articleEtude {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: var(--bgCaixa);
+    border: 2px solid var(--borda);
+    border-radius: 15px;
+    height: 150px;
+    width: 150px;
+}
+
+.articleEtude h2 {
+    background: var(--bgGeral);
+    padding: 5px;
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+    border-bottom: 2px solid var(--borda);
+    margin-bottom: 5px;
+}
+
+.articleEtude h3 {
+    margin-top: auto;
+    margin-bottom: 5px;
+}
+
+/* ---- */
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.icon {
+    width: 50px;
+    height: 50px;
+}
+
+#config {
+    position: absolute;
+    margin: 15px;
+    right: 0;
+    bottom: 0;
+}
