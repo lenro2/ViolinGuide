@@ -22,22 +22,34 @@
             <h2>Adicionar Etapa</h2> <button onclick="closeAddEtapa()"><img class="icon" src="../imagens/close.png"
                     alt="x"></button>
         </div>
-        <div class="form"></div>
+        <form class="form" id="formEtapa">
+            <div class="campo">
+                <label for="nome">Título:</label>
+                <input type="text" name="nome" id="nome">
+            </div>
+            <div class="campo">
+                <label for="desc">Como estudar:</label>
+                <input type="text" name="desc" id="desc">
+            </div>
+            <div class="campo">
+                <label for="timer">Tempo de estudo:</label>
+                <input type="text" name="timer" id="timer">
+            </div>
+            <button type="submit">Criar</button>
+        </form>
     </div>
 
     <header>
         <h1 id="titulo">Estudos</h1>
-        <button onclick="backEstudo()"><img class="icon" src="../imagens/back.png" alt="< voltar"></button>
+        <button type="button" onclick="backEstudo()"><img class="icon" src="../imagens/back.png" alt="< voltar"></button>
     </header>
 
     <main>
         <section class="hero">
-            <div>
-                <h2 id="estudo"></h2>
-                <p id="contEstudo"></p>
-                <!--Depois do conteúdo ter a marcação de qual etapa do estudo esta. EX: 1/4-->
+            <div id="sectEtapas">
+
             </div>
-            <button onclick="openAddEtapa()"><img class="icon" src="../imagens/add.png" alt="+"></button>
+            <button onclick="openAddEtapa()" id="lastChild"><img class="icon" src="../imagens/add.png" alt="+"></button>
         </section>
         <section>
             <div>
@@ -50,7 +62,7 @@
     </main>
 
     <div id="overlay"></div>
-    
+
     <script src="../script.js"></script>
     <script src="./etude.js"></script>
 </body>

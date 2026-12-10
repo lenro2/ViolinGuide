@@ -1,6 +1,9 @@
 let onEtapa = false;
 let onEtude = false;
 
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
 function openAddEtapa() {
     if (onConfig == false) {
         const addEtapa = document.getElementById("addEtapa");
@@ -11,6 +14,33 @@ function openAddEtapa() {
         onEtapa = true;
     };
 };
+
+const formEtapa = document.getElementById("formEtapa");
+formEtapa.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(formEtapa);
+    const dados = Object.fromEntries(formData.entries());
+
+    try {
+        const resposta = await fetch(`http://localhost:3000/etude/etapa/${id}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(dados) //vou escrever no método JSON os dados
+        });
+
+        if (resposta.ok) {
+            formEtapa.reset();
+            closeAddEtapa();
+            getEtapas();
+        }
+    } catch (erro) {
+        console.error("Erro ao salvar etapa:", erro);
+    }
+})
 
 function closeAddEtapa() {
     const addEtapa = document.getElementById("addEtapa");
@@ -24,15 +54,12 @@ function closeAddEtapa() {
 // ----
 
 function backEstudo() {
-    window.location.href = "../index.html";
+    window.location.href = "/";
 };
 
 // ----
 
 async function getEtude() {
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
-
     const resposta = await fetch(`http://localhost:3000/etude/${id}`);
     const etude = await resposta.json();
 
@@ -44,4 +71,23 @@ async function getEtude() {
     titulo.textContent = `${etude.nome}`;
 };
 
+async function getEtapas() {
+    const resposta = await fetch(`http://localhost:3000/etude/etapa/${id}`);
+    const etapas = await resposta.json();
+
+    const sectEtapas = document.getElementById("sectEtapas");
+    sectEtapas.innerHTML  = "";
+    
+    etapas.forEach((etapa) => {
+        const article = document.createElement("article");
+        article.innerHTML = `
+        <h2>${etapa.nome}</h2>
+        <p>${etapa.desc}</p>
+        <h3>${etapa.timer}</h3>
+        `;
+        sectEtapas.appendChild(article);
+    });
+}
+
 getEtude();
+getEtapas();
